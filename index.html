@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💙</title>
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#5da9ff,#8fd3ff,#c3e8ff);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: rgba(255,255,255,0.8);
+    transform: rotate(45deg);
+    animation: float linear infinite;
+}
+.heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+}
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+@keyframes float {
+    from { transform: translateY(100vh) rotate(45deg); opacity:1; }
+    to { transform: translateY(-15vh) rotate(45deg); opacity:0; }
+}
+
+/* Scene - Tall enough for the letter to rise up */
+.scene {
+    width: 600px;
+    height: 550px; 
+    perspective: 1200px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: flex-end; /* Keeps envelope at bottom of scene */
+}
+
+.envelope-container {
+    width: 100%;
+    height: 360px;
+    position: relative;
+}
+
+/* Envelope body */
+.envelope-body {
+    width: 100%;
+    height: 100%;
+    background: #d6ecff;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+}
+
+/* Letter */
+.letter {
+    width: 90%;
+    left: 5%;
+    position: absolute;
+    bottom: 20px; /* Inside the envelope */
+    height: 320px;
+    background: #fff url('https://www.transparenttextures.com/patterns/paper-fibers.png') repeat; 
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow-y: auto;
+    transform: scaleY(0.1); 
+    transform-origin: bottom;
+    transition: transform 1s ease 0.6s, bottom 1s ease 0.6s;
+    z-index: 1; /* Behind the body and flap initially */
+}
+.letter p {
+    font-size: 17px;
+    color: #2a3b4f;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+/* Flap - Now perfectly attached to the envelope-container top */
+.flap {
+    width: 100%; 
+    height: 180px;
+    background: #4a90e2;
+    position: absolute;
+    top: 0; 
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s ease, z-index 0s 0.4s;
+    z-index: 3;
+}
+
+/* OPEN state */
+.open .flap { 
+    transform: rotateX(180deg); 
+    z-index: 0; 
+}
+.open .letter { 
+    transform: scaleY(1); 
+    bottom: 180px; /* Moves up past the body */
+    z-index: 5; /* Moves in front of everything once open */
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b0a4db6e0.mp3?filename=romantic-background-112191.mp3" type="audio/mp3">
+</audio>
+
+<div class="scene" onclick="openEnvelope()" id="card">
+    <div class="envelope-container">
+        <div class="envelope-body"></div> <div class="letter">
+            <p>I don’t even know where to start, because every time I think about you, words feel like they’re not enough. But I need you to know how I feel. Since the moment I met you, something changed in me. You’ve made everything brighter, even the little things in my day feel better just knowing you exist. I like you… more than I can fully explain. You’re not just beautiful on the outside, but there’s something about you that just makes me feel at home, like I’ve known you forever. I catch myself smiling for no reason, just thinking about you, and I realize I can’t imagine not having you in my life. I really, really like you, and I just had to tell you because keeping it in feels impossible. You’re special in a way I’ve never felt with anyone, and I hope you know that every time you think of me, it’s the same because I’m thinking of you constantly.</p>
+
+        </div>
+        <div class="flap"></div>
+    </div>
+</div>
+
+<script>
+/* Floating hearts */
+for(let i=0;i<45;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(6+Math.random()*6)+"s";
+    heart.style.opacity=Math.random();
+    document.body.appendChild(heart);
+}
+
+function openEnvelope(){
+    document.getElementById("card").classList.add("open");
+    let music = document.getElementById("music");
+    music.play().catch(e => console.log("Music play blocked."));
+}
+</script>
+</body>
+</html>
